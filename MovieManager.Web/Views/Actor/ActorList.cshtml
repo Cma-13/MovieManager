@@ -1,0 +1,54 @@
+@model IEnumerable<Actor>
+@{
+    ViewData["Title"] = "Actors";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Actors</h1>
+    <a asp-action="Create" class="btn btn-primary">Add actor</a>
+</div>
+
+<form asp-action="ActorList" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search name" />
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-outline-secondary">Search</button></div>
+    <div class="col-auto"><a asp-action="ActorList" class="btn btn-link">Clear</a></div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Id</th><th>Name</th><th>Gender</th><th>Born</th>
+            <th>Birthplace</th><th>Height</th><th class="text-end">Net worth</th><th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var actor in Model)
+        {
+            <tr>
+                <td class="mono">@actor.Id</td>
+                <td>@actor.Name</td>
+                <td>@actor.Gender</td>
+                <td class="mono">@actor.DateOfBirth?.ToString("yyyy-MM-dd")</td>
+                <td>@actor.BirthCity@(string.IsNullOrEmpty(actor.BirthCountry) ? "" : ", " + actor.BirthCountry)</td>
+                <td class="mono">@actor.HeightInches</td>
+                <td class="text-end mono">@actor.NetWorth?.ToString("N0")</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Details" asp-route-id="@actor.Id" class="btn btn-sm btn-outline-secondary">View</a>
+                    <a asp-action="Edit" asp-route-id="@actor.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@actor.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr><td colspan="8" class="text-center text-muted">No actors found.</td></tr>
+    }
+    </tbody>
+</table>
+</div>

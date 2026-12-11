@@ -1,0 +1,40 @@
+@model Movie
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+<p class="text-muted">@Model.Genre &middot; @Model.Runtime min &middot; @Model.ReleaseDate?.ToString("yyyy-MM-dd")</p>
+<p>@Model.Summary</p>
+
+<dl class="row" style="max-width: 480px;">
+    <dt class="col-sm-4">Rating</dt><dd class="col-sm-8">@Model.Rating</dd>
+    <dt class="col-sm-4">Budget</dt><dd class="col-sm-8">@Model.Budget?.ToString("N0")</dd>
+    <dt class="col-sm-4">Gross</dt><dd class="col-sm-8">@Model.Gross?.ToString("N0")</dd>
+    <dt class="col-sm-4">Profit</dt><dd class="col-sm-8">@Model.Profit.ToString("N0")</dd>
+</dl>
+
+<h2 class="h5 mt-4">Cast</h2>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Character</th><th>Actor</th><th class="text-end">Pay</th><th class="text-end">Screentime</th></tr></thead>
+    <tbody>
+    @if (Model.Characters.Any())
+    {
+        foreach (var c in Model.Characters)
+        {
+            <tr>
+                <td>@c.CharacterName</td>
+                <td>@c.Actor?.Name</td>
+                <td class="text-end mono">@c.Pay?.ToString("N0")</td>
+                <td class="text-end mono">@c.Screentime</td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr><td colspan="4" class="text-center text-muted">Nobody cast yet.</td></tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="MovieList" class="btn btn-link">Back to movies</a>

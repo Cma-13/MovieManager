@@ -1,0 +1,18 @@
+@model Movie
+@{
+    ViewData["Title"] = "Delete movie";
+}
+
+<h1 class="text-danger">Delete this movie?</h1>
+<p>Deleting <strong>@Model.Title</strong> also deletes its @Model.Characters.Count role(s). This cannot be undone.</p>
+
+<dl class="row" style="max-width: 480px;">
+    <dt class="col-sm-4">Genre</dt><dd class="col-sm-8">@Model.Genre</dd>
+    <dt class="col-sm-4">Released</dt><dd class="col-sm-8">@Model.ReleaseDate?.ToString("yyyy-MM-dd")</dd>
+    <dt class="col-sm-4">Rating</dt><dd class="col-sm-8">@Model.Rating</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Delete movie</button>
+    <a asp-action="MovieList" class="btn btn-link">Cancel</a>
+</form>

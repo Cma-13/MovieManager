@@ -1,0 +1,127 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var s = Model.Stats;
+}
+
+<h1 class="mb-4">Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@s.MovieCount</div><div class="text-muted">Movies</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@s.ActorCount</div><div class="text-muted">Actors</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@s.CharacterCount</div><div class="text-muted">Roles</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@s.AverageRating</div><div class="text-muted">Avg rating</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h2 class="h5 text-success">Most profitable</h2>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Title</th><th class="text-end">Budget</th><th class="text-end">Gross</th><th class="text-end">Profit</th></tr></thead>
+            <tbody>
+            @if (s.TopProfitable.Any())
+            {
+                foreach (var m in s.TopProfitable)
+                {
+                    <tr>
+                        <td>@m.Title</td>
+                        <td class="text-end mono">@m.Budget?.ToString("N0")</td>
+                        <td class="text-end mono">@m.Gross?.ToString("N0")</td>
+                        <td class="text-end mono text-success">@m.Profit.ToString("N0")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="4" class="text-center text-muted">No movies yet.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h5 text-danger">Biggest losses</h2>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Title</th><th class="text-end">Budget</th><th class="text-end">Gross</th><th class="text-end">Profit</th></tr></thead>
+            <tbody>
+            @if (s.BiggestLosses.Any())
+            {
+                foreach (var m in s.BiggestLosses)
+                {
+                    <tr>
+                        <td>@m.Title</td>
+                        <td class="text-end mono">@m.Budget?.ToString("N0")</td>
+                        <td class="text-end mono">@m.Gross?.ToString("N0")</td>
+                        <td class="text-end mono @(m.Profit < 0 ? "text-danger" : "")">@m.Profit.ToString("N0")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="4" class="text-center text-muted">No movies yet.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h5">Highest paid roles</h2>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Actor</th><th>Character</th><th>Movie</th><th class="text-end">Pay</th></tr></thead>
+            <tbody>
+            @if (s.HighestPaidRoles.Any())
+            {
+                foreach (var c in s.HighestPaidRoles)
+                {
+                    <tr>
+                        <td>@c.ActorName</td>
+                        <td>@c.CharacterName</td>
+                        <td>@c.MovieTitle</td>
+                        <td class="text-end mono">@c.Pay?.ToString("N0")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="4" class="text-center text-muted">No roles yet.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-lg-6">
+        <h2 class="h5">Movies by genre</h2>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Genre</th><th class="text-end">Count</th></tr></thead>
+            <tbody>
+            @if (s.GenreBreakdown.Any())
+            {
+                foreach (var g in s.GenreBreakdown)
+                {
+                    <tr><td>@g.Genre</td><td class="text-end mono">@g.Count</td></tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="2" class="text-center text-muted">No movies yet.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

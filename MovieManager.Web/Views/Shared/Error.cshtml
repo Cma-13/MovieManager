@@ -1,0 +1,15 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Something went wrong</h1>
+<p class="lead">The request could not be completed.</p>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+}
+
+<p>Run the app in the Development environment to see the full error page with the stack trace.</p>
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to dashboard</a>

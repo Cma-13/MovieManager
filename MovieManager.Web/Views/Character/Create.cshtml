@@ -1,0 +1,49 @@
+@model Character
+@{
+    ViewData["Title"] = "Add role";
+}
+
+<h1>Add role</h1>
+
+<form asp-action="Create"  method="post" class="mt-4" style="max-width: 560px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="MovieId" class="form-label"></label>
+        <select asp-for="MovieId" asp-items="ViewBag.Movies as SelectList" class="form-select">
+            <option value="">-- choose a movie --</option>
+        </select>
+        <span asp-validation-for="MovieId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ActorId" class="form-label"></label>
+        <select asp-for="ActorId" asp-items="ViewBag.Actors as SelectList" class="form-select">
+            <option value="">-- choose an actor --</option>
+        </select>
+        <span asp-validation-for="ActorId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CharacterName" class="form-label"></label>
+        <input asp-for="CharacterName" class="form-control" />
+        <span asp-validation-for="CharacterName" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Pay" class="form-label"></label>
+            <input asp-for="Pay" class="form-control" />
+            <span asp-validation-for="Pay" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Screentime" class="form-label"></label>
+            <input asp-for="Screentime" class="form-control" />
+            <span asp-validation-for="Screentime" class="text-danger"></span>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save role</button>
+    <a asp-action="CharacterList" class="btn btn-link">Cancel</a>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

@@ -1,0 +1,56 @@
+@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Movies</h1>
+    <a asp-action="Create" class="btn btn-primary">Add movie</a>
+</div>
+
+<form asp-action="MovieList" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search title or genre" />
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-outline-secondary">Search</button></div>
+    <div class="col-auto"><a asp-action="MovieList" class="btn btn-link">Clear</a></div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Id</th><th>Title</th><th>Genre</th><th>Rating</th>
+            <th class="text-end">Budget</th><th class="text-end">Gross</th>
+            <th>Released</th><th>Runtime</th><th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var movie in Model)
+        {
+            <tr>
+                <td class="mono">@movie.Id</td>
+                <td>@movie.Title</td>
+                <td>@movie.Genre</td>
+                <td class="mono">@movie.Rating</td>
+                <td class="text-end mono">@movie.Budget?.ToString("N0")</td>
+                <td class="text-end mono">@movie.Gross?.ToString("N0")</td>
+                <td class="mono">@movie.ReleaseDate?.ToString("yyyy-MM-dd")</td>
+                <td class="mono">@movie.Runtime</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-outline-secondary">View</a>
+                    <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr><td colspan="9" class="text-center text-muted">No movies found.</td></tr>
+    }
+    </tbody>
+</table>
+</div>

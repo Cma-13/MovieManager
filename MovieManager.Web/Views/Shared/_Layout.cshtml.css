@@ -1,0 +1,4 @@
+/* Intentionally empty. Styling lives in wwwroot/css/site.css.
+   This file previously contained the default ASP.NET Core scaffold's
+   light-theme colors, which — because scoped CSS loads after site.css —
+   were silently overriding the dark theme's link and button colors. */

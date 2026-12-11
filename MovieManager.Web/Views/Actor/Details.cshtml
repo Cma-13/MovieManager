@@ -1,0 +1,42 @@
+@model Actor
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+<p class="text-muted">
+    @Model.Gender
+    @if (Model.DateOfBirth.HasValue) { <text>&middot; born @Model.DateOfBirth.Value.ToString("yyyy-MM-dd")</text> }
+    @if (!string.IsNullOrEmpty(Model.BirthCity)) { <text>&middot; @Model.BirthCity, @Model.BirthCountry</text> }
+</p>
+<p>@Model.Biography</p>
+
+<dl class="row" style="max-width: 480px;">
+    <dt class="col-sm-4">Height (inches)</dt><dd class="col-sm-8">@Model.HeightInches</dd>
+    <dt class="col-sm-4">Net worth</dt><dd class="col-sm-8">@Model.NetWorth?.ToString("N0")</dd>
+</dl>
+
+<h2 class="h5 mt-4">Filmography</h2>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Character</th><th>Movie</th><th class="text-end">Pay</th><th class="text-end">Screentime</th></tr></thead>
+    <tbody>
+    @if (Model.Characters.Any())
+    {
+        foreach (var c in Model.Characters)
+        {
+            <tr>
+                <td>@c.CharacterName</td>
+                <td>@c.Movie?.Title</td>
+                <td class="text-end mono">@c.Pay?.ToString("N0")</td>
+                <td class="text-end mono">@c.Screentime</td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr><td colspan="4" class="text-center text-muted">No roles yet.</td></tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="ActorList" class="btn btn-link">Back to actors</a>

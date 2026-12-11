@@ -1,0 +1,30 @@
+@model Actor
+@{
+    ViewData["Title"] = "Delete actor";
+}
+
+<h1 class="text-danger">Delete this actor?</h1>
+
+@if (Model.Characters.Any())
+{
+    <div class="alert alert-warning">
+        <strong>@Model.Name</strong> is still cast in @Model.Characters.Count role(s).
+        Delete those roles first, then come back here.
+    </div>
+    <ul>
+        @foreach (var c in Model.Characters)
+        {
+            <li>@c.CharacterName in @c.Movie?.Title</li>
+        }
+    </ul>
+    <a asp-controller="Character" asp-action="CharacterList" class="btn btn-primary">Go to roles</a>
+    <a asp-action="ActorList" class="btn btn-link">Cancel</a>
+}
+else
+{
+    <p>Deleting <strong>@Model.Name</strong> cannot be undone.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Delete actor</button>
+        <a asp-action="ActorList" class="btn btn-link">Cancel</a>
+    </form>
+}

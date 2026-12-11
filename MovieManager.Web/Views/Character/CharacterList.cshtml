@@ -1,0 +1,46 @@
+@model IEnumerable<Character>
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Roles</h1>
+    <a asp-action="Create" class="btn btn-primary">Add role</a>
+</div>
+
+<p class="text-muted">A role links one actor to one movie. Names below come from the related tables via a JOIN, not from raw ID numbers.</p>
+
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Id</th><th>Character</th><th>Movie</th><th>Actor</th>
+            <th class="text-end">Pay</th><th class="text-end">Screentime</th><th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var c in Model)
+        {
+            <tr>
+                <td class="mono">@c.Id</td>
+                <td>@c.CharacterName</td>
+                <td>@c.Movie?.Title</td>
+                <td>@c.Actor?.Name</td>
+                <td class="text-end mono">@c.Pay?.ToString("N0")</td>
+                <td class="text-end mono">@c.Screentime</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr><td colspan="7" class="text-center text-muted">No roles found.</td></tr>
+    }
+    </tbody>
+</table>
+</div>
