@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Assembly name must match the namespace used by the scoped-CSS bundle
+         referenced in _Layout.cshtml (MovieManager.Web.styles.css). -->
+    <RootNamespace>MovieManager.Web</RootNamespace>
+    <AssemblyName>MovieManager.Web</AssemblyName>
+    <UserSecretsId>2bb092b6-3cb7-4000-9b2e-377d33c0b87b</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- EF Core runtime + the SQL Server provider. This is Microsoft's own
+         first-party provider — unlike MySQL, no third-party package needed. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.8" />
+
+    <!-- REQUIRED for "dotnet ef migrations add" (command line) to work. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <!-- REQUIRED for "Add-Migration" / "Update-Database" (Visual Studio's
+         Package Manager Console) to work. This is a DIFFERENT package from
+         Design above — Design is the engine; Tools is what registers these
+         PowerShell cmdlets with PMC. Missing this specific package is why
+         PMC reports "Add-Migration is not recognized", even though Design
+         is present and the project builds fine. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <!-- ASP.NET Core Identity: user accounts, password hashing, cookie sign-in.
+         .EntityFrameworkCore lets Identity store its tables (AspNetUsers etc.)
+         through the same DbContext and the same database as everything else. -->
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.8" />
+
+    <!-- Serilog: replaces .NET's built-in logging with structured, queryable
+         log entries. AspNetCore wires it into the request pipeline;
+         Settings.Configuration lets appsettings.json configure it;
+         Sinks.Grafana.Loki is what actually ships every log line to your
+         Grafana Cloud account, where Grafana reads and displays them. -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="8.0.4" />
+    <PackageReference Include="Serilog.Sinks.Grafana.Loki" Version="8.3.0" />
+  </ItemGroup>
+
+</Project>
