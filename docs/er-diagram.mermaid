@@ -1,0 +1,36 @@
+erDiagram
+    MOVIES ||--o{ CHARACTERS : "has cast"
+    ACTORS ||--o{ CHARACTERS : "plays"
+
+    MOVIES {
+        int Id PK "Auto-increment"
+        string Title "Required, max 100, indexed"
+        double Rating "Nullable, 0-10"
+        double Budget "Nullable, dollars"
+        double Gross "Nullable, dollars"
+        datetime ReleaseDate "Nullable"
+        string Genre "Required, max 50"
+        int Runtime "Nullable, 1-500 minutes"
+        string Summary "Nullable, max 1000"
+    }
+
+    ACTORS {
+        int Id PK "Auto-increment"
+        string Name "Required, max 100, indexed"
+        datetime DateOfBirth "Nullable"
+        string BirthCity "Nullable, max 100"
+        string BirthCountry "Nullable, max 100"
+        int HeightInches "Nullable, 20-100"
+        string Biography "Nullable, max 1000"
+        string Gender "Required, max 10"
+        double NetWorth "Nullable, dollars"
+    }
+
+    CHARACTERS {
+        int Id PK "Auto-increment"
+        int MovieId FK "-> Movies.Id, ON DELETE CASCADE"
+        int ActorId FK "-> Actors.Id, ON DELETE RESTRICT"
+        string CharacterName "Required, max 100"
+        double Pay "Nullable, dollars"
+        int Screentime "Nullable, 1-1000 minutes"
+    }

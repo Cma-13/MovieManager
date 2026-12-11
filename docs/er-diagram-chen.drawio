@@ -1,0 +1,231 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="chen-er" name="ER Diagram (Chen Notation)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1980" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Movie Manager — Entity Relationship Diagram (Chen Notation)" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="860" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="An actor appears in many movies; a movie casts many actors. CASTING resolves that many-to-many." style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="560" y="82" width="860" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ENTITIES (rectangles) ============ -->
+        <mxCell id="movie" value="MOVIE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4d7ab8;strokeWidth=2;fontSize=18;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="380" y="600" width="190" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor" value="ACTOR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#6aa84f;strokeWidth=2;fontSize=18;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1180" y="600" width="190" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ============ RELATIONSHIP (diamond) ============ -->
+        <mxCell id="casting" value="CASTING" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="755" y="585" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ============ MOVIE ATTRIBUTES (ellipses) ============ -->
+        <mxCell id="m_id" value="&lt;u&gt;Id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="130" y="330" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_title" value="Title" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="388" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_genre" value="Genre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="446" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_rating" value="Rating" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="504" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_budget" value="Budget" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="562" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_gross" value="Gross" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="620" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_release" value="ReleaseDate" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="678" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_runtime" value="Runtime" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="736" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_summary" value="Summary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="130" y="794" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_profit" value="Profit" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#4d7ab8;dashed=1;fontSize=14;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="130" y="852" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="m_profit_note" value="derived:&#xa;Gross − Budget" style="text;html=1;align=center;fontSize=11;fontColor=#888888" vertex="1" parent="1">
+          <mxGeometry x="110" y="900" width="200" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- MOVIE attribute connectors -->
+        <mxCell id="e_m1" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" edge="1" parent="1" source="m_id" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m2" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="m_title" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m3" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" edge="1" parent="1" source="m_genre" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m4" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="m_rating" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m5" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0;entryY=0.6;" edge="1" parent="1" source="m_budget" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m6" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="m_gross" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m7" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" edge="1" parent="1" source="m_release" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m8" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0.15;entryY=1;" edge="1" parent="1" source="m_runtime" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m9" style="endArrow=none;html=1;strokeColor=#4d7ab8;exitX=1;exitY=0.5;entryX=0.35;entryY=1;" edge="1" parent="1" source="m_summary" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m10" style="endArrow=none;html=1;strokeColor=#4d7ab8;dashed=1;exitX=1;exitY=0.5;entryX=0.55;entryY=1;" edge="1" parent="1" source="m_profit" target="movie"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ============ ACTOR ATTRIBUTES (ellipses) ============ -->
+        <mxCell id="a_id" value="&lt;u&gt;Id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1520" y="360" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_name" value="Name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="1520" y="418" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_gender" value="Gender" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="1520" y="476" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_dob" value="DateOfBirth" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="1520" y="534" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_height" value="HeightInches" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="1520" y="592" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_networth" value="NetWorth" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="1520" y="650" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_bio" value="Biography" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="1520" y="708" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_birthplace" value="Birthplace" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e9f5e7;strokeColor=#6aa84f;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1520" y="790" width="160" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a_city" value="BirthCity" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f4faf3;strokeColor=#6aa84f;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="1750" y="758" width="150" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="a_country" value="BirthCountry" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f4faf3;strokeColor=#6aa84f;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="1750" y="826" width="150" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="a_comp_note" value="composite attribute" style="text;html=1;align=center;fontSize=11;fontColor=#888888" vertex="1" parent="1">
+          <mxGeometry x="1520" y="838" width="160" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ACTOR attribute connectors -->
+        <mxCell id="e_a1" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=1;entryY=0.2;" edge="1" parent="1" source="a_id" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a2" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=1;entryY=0.32;" edge="1" parent="1" source="a_name" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a3" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=1;entryY=0.44;" edge="1" parent="1" source="a_gender" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a4" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=1;entryY=0.56;" edge="1" parent="1" source="a_dob" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a5" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=1;entryY=0.68;" edge="1" parent="1" source="a_height" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a6" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=1;entryY=0.8;" edge="1" parent="1" source="a_networth" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a7" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=0.8;entryY=1;" edge="1" parent="1" source="a_bio" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a8" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=0;exitY=0.5;entryX=0.55;entryY=1;" edge="1" parent="1" source="a_birthplace" target="actor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a9" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a_birthplace" target="a_city"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_a10" style="endArrow=none;html=1;strokeColor=#6aa84f;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a_birthplace" target="a_country"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ============ CASTING ATTRIBUTES ============ -->
+        <mxCell id="c_name" value="CharacterName" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2e0;strokeColor=#d79b00;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="785" y="420" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pay" value="Pay" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2e0;strokeColor=#d79b00;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="640" y="800" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c_screen" value="Screentime" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2e0;strokeColor=#d79b00;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="900" y="800" width="160" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_c1" style="endArrow=none;html=1;strokeColor=#d79b00;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="c_name" target="casting"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_c2" style="endArrow=none;html=1;strokeColor=#d79b00;exitX=0.5;exitY=0;entryX=0.25;entryY=0.75;" edge="1" parent="1" source="c_pay" target="casting"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_c3" style="endArrow=none;html=1;strokeColor=#d79b00;exitX=0.5;exitY=0;entryX=0.75;entryY=0.75;" edge="1" parent="1" source="c_screen" target="casting"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ============ RELATIONSHIP EDGES with cardinality ============ -->
+        <mxCell id="rel_movie" value="M" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=20;fontStyle=1;labelBackgroundColor=#ffffff;verticalAlign=bottom" edge="1" parent="1" source="movie" target="casting">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_actor" value="N" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=20;fontStyle=1;labelBackgroundColor=#ffffff;verticalAlign=bottom" edge="1" parent="1" source="actor" target="casting">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="read1" value="a movie is cast with many actors" style="text;html=1;align=center;fontSize=12;fontColor=#777777" vertex="1" parent="1">
+          <mxGeometry x="530" y="690" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="read2" value="an actor appears in many movies" style="text;html=1;align=center;fontSize=12;fontColor=#777777" vertex="1" parent="1">
+          <mxGeometry x="965" y="690" width="230" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LEGEND ============ -->
+        <mxCell id="legendbox" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#bbbbbb;" vertex="1" parent="1">
+          <mxGeometry x="180" y="980" width="720" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="legendtitle" value="What each shape means" style="text;html=1;align=left;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="205" y="995" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4d7ab8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="215" y="1035" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt1" value="&lt;b&gt;Rectangle&lt;/b&gt; = Entity. A real thing you store rows about." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1035" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg2" value="" style="shape=ext;double=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4d7ab8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="215" y="1077" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt2" value="&lt;b&gt;Double rectangle&lt;/b&gt; = Weak entity. Cannot exist without a parent." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1077" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg3" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="215" y="1119" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt3" value="&lt;b&gt;Diamond&lt;/b&gt; = Relationship. A verb joining two entities." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1119" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg4" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;" vertex="1" parent="1">
+          <mxGeometry x="215" y="1161" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt4" value="&lt;b&gt;Ellipse&lt;/b&gt; = Attribute. One property, becomes one column." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1161" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg5" value="&lt;u&gt;Id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;fontSize=13;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="215" y="1203" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt5" value="&lt;b&gt;Underlined&lt;/b&gt; = Primary key. Uniquely identifies the row." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1203" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg6" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#4d7ab8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="215" y="1245" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt6" value="&lt;b&gt;Dashed ellipse&lt;/b&gt; = Derived attribute. Calculated, never stored." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1245" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg7" value="" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;fillColor=#eaf2fd;strokeColor=#4d7ab8;" vertex="1" parent="1">
+          <mxGeometry x="215" y="1287" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt7" value="&lt;b&gt;Double ellipse&lt;/b&gt; = Multivalued attribute. Needs its own table." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1287" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg8" value="M          N" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="215" y="1329" width="90" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lt8" value="&lt;b&gt;M / N / 1&lt;/b&gt; = Cardinality. How many of each side take part." style="text;html=1;align=left;verticalAlign=middle;fontSize=13" vertex="1" parent="1">
+          <mxGeometry x="325" y="1329" width="560" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- ============ MAPPING NOTE ============ -->
+        <mxCell id="mapbox" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffbf0;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="960" y="980" width="820" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="maptitle" value="How this diagram becomes 3 database tables" style="text;html=1;align=left;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="985" y="995" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="maptext" value="&lt;b&gt;Rule 1 — Every entity becomes a table.&lt;/b&gt;&#xa;MOVIE → Movies table.  ACTOR → Actors table.&#xa;&#xa;&lt;b&gt;Rule 2 — Every simple attribute becomes a column.&lt;/b&gt;&#xa;Title, Genre, Rating, Budget … all become columns of Movies.&#xa;&#xa;&lt;b&gt;Rule 3 — A composite attribute becomes its parts.&lt;/b&gt;&#xa;Birthplace is not a column. Its children become BirthCity and&#xa;BirthCountry, so you can group by country without parsing text.&#xa;&#xa;&lt;b&gt;Rule 4 — A derived attribute becomes NO column.&lt;/b&gt;&#xa;Profit is computed in C# as Gross − Budget. Storing it would go&#xa;stale the moment Budget is edited.&#xa;&#xa;&lt;b&gt;Rule 5 — An M:N relationship becomes its own table.&lt;/b&gt;&#xa;CASTING → the Characters table. It holds MovieId and ActorId as&#xa;foreign keys, plus the diamond&#39;s own attributes: CharacterName,&#xa;Pay and Screentime. This is the ONLY way a relational database&#xa;can store many-to-many." style="text;html=1;align=left;verticalAlign=top;fontSize=13;spacing=6" vertex="1" parent="1">
+          <mxGeometry x="985" y="1030" width="770" height="340" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
