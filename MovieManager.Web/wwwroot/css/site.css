@@ -1,0 +1,634 @@
+/* ============================================================================
+   Movie Manager — refreshed UI ("midnight screening room")
+   Replaces wwwroot/css/site.css. Pure CSS: no Razor, C# or database changes.
+   Every existing class name used by the views is still styled here.
+   Bootstrap 5.1 still supplies grid, spacing and utilities.
+   ============================================================================ */
+
+:root {
+  /* surfaces */
+  --bg:        #0b0c11;
+  --surface:   #13151d;
+  --surface-2: #1a1d28;
+  --surface-3: #222636;
+  --border:    #272b3b;
+  --border-hi: #353a50;
+
+  /* text */
+  --text:      #eceef6;
+  --muted:     #8e94ab;
+
+  /* accent */
+  --accent:      #f5b942;
+  --accent-hi:   #ffcc66;
+  --accent-soft: rgba(245, 185, 66, 0.12);
+
+  /* semantic */
+  --profit:    #4ade80;
+  --loss:      #ff6b7a;
+  --info:      #7aa2ff;
+
+  --radius:    14px;
+  --radius-sm: 10px;
+  --shadow:    0 10px 30px -12px rgba(0, 0, 0, 0.6);
+
+  /* kept for backwards compatibility with the old theme's names */
+  --ink: var(--bg);
+  --edge: var(--border);
+  --paper: var(--text);
+  --marquee: var(--accent);
+  --marquee-dim: #a8822a;
+}
+
+/* ----------------------------------------------------------------------------
+   Base
+   ---------------------------------------------------------------------------- */
+html {
+  font-size: 15px;
+  background-color: var(--bg);
+  scroll-behavior: smooth;
+}
+@media (min-width: 768px) {
+  html { font-size: 16px; }
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 420px at 85% -80px, rgba(245, 185, 66, 0.09), transparent 70%),
+    radial-gradient(700px 380px at 5% -60px, rgba(122, 162, 255, 0.07), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::selection { background: var(--accent); color: #1a1405; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+a:hover { color: var(--accent-hi); }
+
+h1, h2, h3, h4, h5 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+h1 { font-size: 2rem; margin-bottom: 1.25rem; }
+@media (min-width: 768px) { h1 { font-size: 2.25rem; } }
+
+code {
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: .1em .4em;
+  border-radius: 6px;
+  font-size: .85em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--border-hi) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* page content fades in softly */
+main {
+  animation: page-in .35s ease both;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ----------------------------------------------------------------------------
+   Top accent bar (the old animated bulb strip, now a slim gradient line).
+   The element stays in the markup; only its look changes.
+   ---------------------------------------------------------------------------- */
+.marquee-bulbs {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #ff8a5b 50%, var(--info));
+  background-size: 200% 100%;
+  animation: bar-shift 8s linear infinite alternate;
+}
+@keyframes bar-shift {
+  from { background-position: 0 0; }
+  to   { background-position: 100% 0; }
+}
+
+/* ----------------------------------------------------------------------------
+   Navbar — sticky, frosted glass, pill-style links
+   ---------------------------------------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba(11, 12, 17, 0.72);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.75rem;
+}
+
+.navbar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 0 !important;
+  padding-top: .6rem;
+  padding-bottom: .6rem;
+}
+
+.navbar-brand {
+  font-family: "Bungee", system-ui, sans-serif;
+  font-weight: 400 !important;
+  font-size: 1.05rem;
+  letter-spacing: .02em;
+  color: var(--accent) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+.navbar-brand::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px var(--accent);
+}
+
+.navbar .nav-link {
+  color: var(--muted) !important;
+  font-weight: 500;
+  padding: .45rem .95rem !important;
+  border-radius: 999px;
+  transition: color .15s ease, background-color .15s ease;
+}
+.navbar .nav-link:hover {
+  color: var(--text) !important;
+  background: var(--surface-2);
+}
+.navbar .nav-link.active {
+  color: var(--accent) !important;
+  background: var(--accent-soft);
+}
+
+.navbar .text-muted { color: var(--muted) !important; }
+
+.navbar-toggler {
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-sm);
+}
+.navbar-toggler:focus { box-shadow: 0 0 0 .2rem var(--accent-soft); }
+/* Bootstrap 5.1 only draws this icon inside .navbar-light/.navbar-dark, which
+   the layout does not use, so the hamburger lines are supplied here. */
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23eceef6' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (max-width: 575.98px) {
+  .navbar-collapse {
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border);
+  }
+  .navbar-nav + .navbar-nav { margin-top: .5rem; }
+}
+
+/* ----------------------------------------------------------------------------
+   Cards
+   ---------------------------------------------------------------------------- */
+.card {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* Dashboard stat tiles (the only .card used with .h-100) */
+.card.h-100 {
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.card.h-100::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.card.h-100:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hi) !important;
+}
+.card.h-100 .card-body { padding: 1.35rem 1rem; }
+.card .display-6 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.card .text-muted,
+.stat-card .text-muted {
+  color: var(--muted) !important;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  margin-top: .35rem;
+}
+.stat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------------------
+   Section headings (dashboard "Most profitable", "Biggest losses", etc.)
+   ---------------------------------------------------------------------------- */
+h2.h5 {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.05rem;
+  margin-bottom: .75rem;
+}
+h2.h5::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* ----------------------------------------------------------------------------
+   Tables — rounded panel, soft row dividers, subtle hover
+   ---------------------------------------------------------------------------- */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: transparent;
+  --bs-table-striped-color: var(--text);
+  --bs-table-hover-color: var(--text);
+  color: var(--text);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.table > :not(caption) > * > * {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding: .8rem 1rem;
+}
+.table-sm > :not(caption) > * > * { padding: .6rem .9rem; }
+
+.table > tbody > tr:last-child > * { border-bottom: 0; }
+
+.table thead th {
+  background-color: var(--surface-2);
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.table thead th:first-child { border-top-left-radius: calc(var(--radius) - 1px); }
+.table thead th:last-child  { border-top-right-radius: calc(var(--radius) - 1px); }
+.table > tbody > tr:last-child > td:first-child { border-bottom-left-radius: calc(var(--radius) - 1px); }
+.table > tbody > tr:last-child > td:last-child  { border-bottom-right-radius: calc(var(--radius) - 1px); }
+
+/* zebra striping: a very light touch */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(255, 255, 255, 0.018);
+  color: var(--text);
+}
+.table > tbody > tr {
+  transition: background-color .12s ease;
+}
+.table > tbody > tr:hover > * {
+  background-color: var(--surface-2);
+}
+
+.table td.text-muted { color: var(--muted) !important; font-size: .9rem; text-transform: none; letter-spacing: 0; margin: 0; }
+
+.table-responsive {
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+}
+.table-responsive > .table { margin-bottom: 0; }
+
+/* numeric cells: equal-width digits so columns line up */
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: .88em;
+}
+
+/* ----------------------------------------------------------------------------
+   Detail pages: <dl class="row"> becomes a tidy info panel
+   ---------------------------------------------------------------------------- */
+dl.row {
+  margin: 0 0 1.5rem;
+  padding: .5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+dl.row > dt,
+dl.row > dd {
+  padding-top: .6rem;
+  padding-bottom: .6rem;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+dl.row > dt {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .78rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding-left: 1.25rem;
+}
+dl.row > dd {
+  font-weight: 500;
+  padding-right: 1.25rem;
+}
+dl.row > dt:nth-last-of-type(1),
+dl.row > dd:nth-last-of-type(1) { border-bottom: 0; }
+
+/* ----------------------------------------------------------------------------
+   Forms
+   ---------------------------------------------------------------------------- */
+form[style*="max-width"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.form-label {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  margin-bottom: .4rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: .6rem .85rem;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.form-control:hover,
+.form-select:hover { border-color: var(--border-hi); }
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .22rem var(--accent-soft);
+}
+.form-control::placeholder { color: #5f657c; }
+.form-control[type="date"] { color-scheme: dark; }
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%238e94ab' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+.form-select option { background: var(--surface); color: var(--text); }
+.form-text { color: var(--muted); }
+
+.form-check-input {
+  background-color: var(--bg);
+  border: 1px solid var(--border-hi);
+}
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.form-check-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem var(--accent-soft);
+}
+.form-check-label { color: var(--text); }
+
+/* validation (ASP.NET + jquery-validation classes) */
+.text-danger { color: var(--loss) !important; }
+.field-validation-error { font-size: .8rem; display: block; margin-top: .3rem; }
+.input-validation-error,
+.form-control.input-validation-error {
+  border-color: var(--loss) !important;
+  box-shadow: 0 0 0 .2rem rgba(255, 107, 122, 0.12);
+}
+.validation-summary-errors ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+
+/* ----------------------------------------------------------------------------
+   Buttons
+   ---------------------------------------------------------------------------- */
+.btn {
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  padding: .55rem 1.1rem;
+  transition: background-color .15s ease, border-color .15s ease,
+              color .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus { box-shadow: 0 0 0 .22rem var(--accent-soft); }
+.btn-sm { padding: .3rem .7rem; font-size: .8rem; border-radius: 8px; }
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
+  border-color: var(--accent);
+  color: #1a1405;
+  font-weight: 700;
+  box-shadow: 0 6px 18px -8px rgba(245, 185, 66, 0.7);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(180deg, #ffd88a, var(--accent-hi));
+  border-color: var(--accent-hi);
+  color: #1a1405;
+  transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-hi);
+}
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+  background: var(--surface-3);
+  color: var(--text);
+  border-color: var(--border-hi);
+}
+
+/* "Edit" — soft amber ghost button */
+.btn-warning {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+.btn-warning:hover,
+.btn-warning:focus {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1405;
+}
+
+/* "Delete" — soft red ghost button */
+.btn-danger {
+  background: rgba(255, 107, 122, 0.1);
+  border: 1px solid transparent;
+  color: var(--loss);
+}
+.btn-danger:hover,
+.btn-danger:focus {
+  background: var(--loss);
+  border-color: var(--loss);
+  color: #1b0509;
+}
+
+.btn-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+.btn-link:hover { color: var(--text); text-decoration: none; }
+
+/* ----------------------------------------------------------------------------
+   Alerts
+   ---------------------------------------------------------------------------- */
+.alert {
+  border-radius: var(--radius-sm);
+  border-width: 1px;
+  border-left-width: 4px;
+  padding: .85rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+.alert-success {
+  background-color: rgba(74, 222, 128, 0.09);
+  border-color: rgba(74, 222, 128, 0.35);
+  border-left-color: var(--profit);
+  color: var(--profit);
+}
+.alert-danger {
+  background-color: rgba(255, 107, 122, 0.09);
+  border-color: rgba(255, 107, 122, 0.35);
+  border-left-color: var(--loss);
+  color: var(--loss);
+}
+.btn-close { filter: invert(1) grayscale(1) brightness(1.6); opacity: .6; }
+.btn-close:hover { opacity: 1; }
+
+/* ----------------------------------------------------------------------------
+   Profit / loss colours (Bootstrap's text-success / text-danger are used on
+   the dashboard, so they are mapped to the theme palette here)
+   ---------------------------------------------------------------------------- */
+.text-success, .text-profit { color: var(--profit) !important; }
+.text-loss { color: var(--loss) !important; }
+
+/* ----------------------------------------------------------------------------
+   Login / Register pages
+   ---------------------------------------------------------------------------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(600px 380px at 50% 0%, rgba(245, 185, 66, 0.16), transparent 70%),
+    radial-gradient(520px 360px at 90% 100%, rgba(122, 162, 255, 0.12), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.auth-card {
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.75);
+}
+.auth-card .card-body { color: var(--text); padding: 2rem !important; }
+.auth-card .marquee-bulbs { height: 4px; }
+.auth-brand {
+  font-family: "Bungee", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: var(--accent);
+  text-align: center;
+  font-size: 1.5rem;
+}
+.auth-card .text-muted { text-transform: none; letter-spacing: 0; font-size: .9rem; margin-top: 0; }
+.auth-card .btn-primary { padding: .7rem 1rem; }
+
+/* ----------------------------------------------------------------------------
+   Footer
+   ---------------------------------------------------------------------------- */
+.footer {
+  position: static !important;
+  background: transparent;
+  border-top: 1px solid var(--border) !important;
+  color: var(--muted) !important;
+  padding: 1.25rem 0;
+  margin-top: 2.5rem;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+.footer a { color: var(--muted); }
+.footer a:hover { color: var(--accent); }
+
+/* ----------------------------------------------------------------------------
+   Small screens
+   ---------------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  form[style*="max-width"] { padding: 1.1rem; }
+  .card .display-6 { font-size: 1.8rem; }
+  .table > :not(caption) > * > * { padding: .65rem .75rem; }
+  /* wide tables scroll sideways inside themselves instead of stretching the page */
+  .table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Respect "reduce motion"
+   ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
